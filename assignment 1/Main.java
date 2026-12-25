@@ -103,7 +103,6 @@ public class Main {
 
     static void task3(LockerRoom oldRoom) {
 
-        // Новые пустые шкафчики тех же размеров
         LockerRoom room = new LockerRoom(oldRoom.getCount());
 
         for (int i = 0; i < oldRoom.getCount(); i++) {
@@ -187,7 +186,6 @@ public class Main {
 
     static void task4() {
 
-        // Читаем barcode (6 цифр)
         String barcode = "";
 
         while (barcode.isEmpty() && scanner.hasNextLine()) {
@@ -206,7 +204,6 @@ public class Main {
             room.addLocker(sizes[i]);
         }
 
-        // S1 ... S6
         for (int i = 0; i < 6; i++) {
             int digit = barcode.charAt(i) - '0';
             putBag(room, "S" + (i + 1), (digit + 1) * 5);
@@ -404,7 +401,6 @@ class LockerRoom {
 
     public Locker put(Student student) {
 
-        // Проверяем, есть ли уже шкафчик у студента
         for (int i = 0; i < count; i++) {
 
             if (!lockers[i].isFree()
@@ -416,7 +412,6 @@ class LockerRoom {
             }
         }
 
-        // Ищем самый маленький подходящий шкафчик
         Locker best = null;
 
         for (int i = 0; i < count; i++) {
